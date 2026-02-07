@@ -37,7 +37,7 @@
 struct lsm6dso_data {
     int16_t acc[3];     // Acceleration values - x, y, z
     int16_t gyro[3];    // Gyroscope values    - x, y, z
-};
+} __packed;
 
 // Functions
 int lsm6dso_read_byte(const struct device *dev, uint8_t reg_addr, uint8_t *value);
