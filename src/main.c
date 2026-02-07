@@ -14,7 +14,7 @@
 #include "lsm6dso.h"
 
 /* Address and Constants */
-#define SAMPLING_RATE_HZ 5
+#define SAMPLING_RATE_HZ 2
 #define SAMPLING_INTERVAL_MS (1000 / SAMPLING_RATE_HZ)
 
 // I2C device
@@ -86,7 +86,12 @@ int main(void)
 
         // Notify the updates
         err = bt_le_adv_update_data(ad, ARRAY_SIZE(ad), NULL, 0);
-        if (err) {
+        
+        if(err == -11)
+        {
+            printf("[ERROR] Trying to update BLE Data too fast, try again later\n");
+        }
+        else if(err){
             printf("[ERROR] Advertising update failed (err %d)\n", err);
             return err;
         }
